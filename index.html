@@ -1,0 +1,956 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Business Law Interactive Notes — Indemnity & Guarantee</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'sans-serif'] },
+          colors: {
+            navy: '#1e3a5f',
+            'navy-dark': '#152942',
+            tealbrand: '#0f766e',
+            amberbrand: '#b45309',
+            surface: '#f8fafc'
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #f8fafc;
+      color: #1e293b;
+    }
+    .tab-btn.active {
+      background-color: #1e3a5f;
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(30, 58, 95, 0.25);
+    }
+    .module-panel {
+      display: none;
+      animation: fadeSlide 0.28s ease-out;
+    }
+    .module-panel.active {
+      display: block;
+    }
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    /* Flip card styles */
+    .flip-card {
+      perspective: 1000px;
+      height: 155px;
+      cursor: pointer;
+    }
+    .flip-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+      transform-style: preserve-3d;
+    }
+    .flip-card.flipped .flip-inner {
+      transform: rotateY(180deg);
+    }
+    .flip-front, .flip-back {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      border-radius: 0.75rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 1rem;
+      text-align: center;
+    }
+    .flip-back {
+      transform: rotateY(180deg);
+    }
+    /* Custom slider styling */
+    input[type="range"] {
+      accent-color: #1e3a5f;
+    }
+    .node-btn.active-node {
+      ring: 2px;
+      box-shadow: 0 0 0 3px rgba(30, 58, 95, 0.25);
+      transform: translateY(-1px);
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- HEADER & DASHBOARD OVERVIEW -->
+  <header class="bg-navy text-white shadow-md sticky top-0 z-40">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+        <div>
+          <p class="text-xs font-semibold uppercase tracking-widest text-amber-300">
+            Business Law • Unit III • Indian Contract Act, 1872 (Secs. 124–147)
+          </p>
+          <h1 class="text-xl sm:text-2xl font-bold tracking-tight">
+            Chapter 1: Indemnity &amp; Guarantee — Interactive Notes
+          </h1>
+        </div>
+        <!-- Progress Tracker -->
+        <div class="flex items-center gap-3 bg-navy-dark/80 px-4 py-2 rounded-xl border border-white/10">
+          <div class="text-right">
+            <p class="text-xs text-slate-300 font-medium">Topics Explored</p>
+            <p id="progress-label" class="text-sm font-bold text-white">1 / 7 Modules</p>
+          </div>
+          <div class="w-24 sm:w-28 h-2.5 bg-slate-700 rounded-full overflow-hidden">
+            <div id="progress-bar" class="h-full bg-teal-400 rounded-full transition-all duration-300" style="width: 14.3%;"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Navigation Bar for all 7 Modules -->
+      <nav class="mt-4 flex gap-2 overflow-x-auto pb-1 no-scrollbar" aria-label="Study Modules">
+        <button data-tab="overview" class="tab-btn active shrink-0 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-white/10 hover:bg-white/20 text-white transition">1. Overview</button>
+        <button data-tab="compare" class="tab-btn shrink-0 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-white/10 hover:bg-white/20 text-white transition">2. Indemnity vs. Guarantee</button>
+        <button data-tab="liability" class="tab-btn shrink-0 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-white/10 hover:bg-white/20 text-white transition">3. Extent of Liability</button>
+        <button data-tab="kinds" class="tab-btn shrink-0 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-white/10 hover:bg-white/20 text-white transition">4. Kinds &amp; Revocation</button>
+        <button data-tab="rights" class="tab-btn shrink-0 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-white/10 hover:bg-white/20 text-white transition">5. Rights of Surety</button>
+        <button data-tab="discharge" class="tab-btn shrink-0 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-white/10 hover:bg-white/20 text-white transition">6. Discharge Flowchart</button>
+        <button data-tab="quiz" class="tab-btn shrink-0 px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-white/10 hover:bg-white/20 text-white transition">7. Glossary &amp; Quiz</button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT AREA -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+
+    <!-- ============================================================ -->
+    <!-- MODULE 1: OVERVIEW                                           -->
+    <!-- ============================================================ -->
+    <section id="panel-overview" class="module-panel active space-y-6">
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 sm:p-8">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+          <div class="space-y-3 max-w-3xl">
+            <span class="inline-block px-3 py-1 rounded-full bg-teal-50 text-tealbrand text-xs font-bold uppercase tracking-wide">
+              B.Com (CS) • Special Contracts
+            </span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">
+              Understanding Indemnity &amp; Guarantee
+            </h2>
+            <p class="text-slate-600 leading-relaxed">
+              Both Indemnity and Guarantee are <strong>special types of contracts</strong> under Chapter VIII (Sections 124 to 147) of the Indian Contract Act, 1872. All general contract rules (free consent, lawful object, competency) still apply to them—plus a few special protective rules designed to keep risk fair.
+            </p>
+          </div>
+          <div class="grid grid-cols-2 gap-3 shrink-0">
+            <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 text-center">
+              <p class="text-2xl font-extrabold text-navy">24</p>
+              <p class="text-xs text-slate-500 font-medium">Sections (124–147)</p>
+            </div>
+            <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 text-center">
+              <p class="text-2xl font-extrabold text-tealbrand">7</p>
+              <p class="text-xs text-slate-500 font-medium">Interactive Modules</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Concept Cards -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 hover:border-navy/40 transition">
+          <div class="w-10 h-10 rounded-lg bg-indigo-50 text-indigo-700 flex items-center justify-center font-bold mb-4">124</div>
+          <h3 class="text-lg font-bold text-slate-900 mb-2">Contract of Indemnity</h3>
+          <p class="text-sm text-slate-600 leading-relaxed mb-3">
+            A promise to <strong>save (compensate/protect)</strong> another person from financial loss caused by the promisor's own conduct or any other person's conduct. It is a <strong>contingent contract</strong> <span class="italic text-slate-500">(depends on whether an uncertain loss actually happens)</span>.
+          </p>
+          <p class="text-xs bg-slate-50 border-l-4 border-indigo-500 p-3 rounded-r-lg text-slate-700">
+            <strong>Simple Example:</strong> Insurance companies indemnify you against fire or car accident losses.
+          </p>
+        </div>
+
+        <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 hover:border-tealbrand/40 transition">
+          <div class="w-10 h-10 rounded-lg bg-teal-50 text-tealbrand flex items-center justify-center font-bold mb-4">126</div>
+          <h3 class="text-lg font-bold text-slate-900 mb-2">Contract of Guarantee</h3>
+          <p class="text-sm text-slate-600 leading-relaxed mb-3">
+            A promise to perform the obligation or pay off the debt of a <strong>third person in case that person defaults</strong> <span class="italic text-slate-500">(fails to pay or perform)</span>. Unlike indemnity, it involves <strong>three parties</strong>: Creditor (C), Principal Debtor (P), and Surety (S).
+          </p>
+          <p class="text-xs bg-slate-50 border-l-4 border-tealbrand p-3 rounded-r-lg text-slate-700">
+            <strong>Simple Example:</strong> A parent signs as guarantor for a student's education loan at a bank.
+          </p>
+        </div>
+      </div>
+
+      <!-- Quick Jump Grid -->
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6">
+        <h3 class="text-base font-bold text-slate-900 mb-4">Start Exploring Modules</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+          <button onclick="switchTab('compare')" class="text-left p-4 rounded-xl bg-slate-50 hover:bg-indigo-50 border border-slate-200 transition">
+            <p class="text-xs font-bold text-indigo-600">Module 2</p>
+            <p class="font-semibold text-slate-900">Diagrams &amp; Shopkeeper Toggle</p>
+          </button>
+          <button onclick="switchTab('liability')" class="text-left p-4 rounded-xl bg-slate-50 hover:bg-teal-50 border border-slate-200 transition">
+            <p class="text-xs font-bold text-tealbrand">Module 3</p>
+            <p class="font-semibold text-slate-900">Sec. 128 Insolvency Calculator</p>
+          </button>
+          <button onclick="switchTab('kinds')" class="text-left p-4 rounded-xl bg-slate-50 hover:bg-amber-50 border border-slate-200 transition">
+            <p class="text-xs font-bold text-amberbrand">Module 4</p>
+            <p class="font-semibold text-slate-900">Kinds &amp; Revocation Timeline</p>
+          </button>
+          <button onclick="switchTab('rights')" class="text-left p-4 rounded-xl bg-slate-50 hover:bg-indigo-50 border border-slate-200 transition">
+            <p class="text-xs font-bold text-indigo-600">Module 5</p>
+            <p class="font-semibold text-slate-900">Rights &amp; Co-Surety Calculator</p>
+          </button>
+          <button onclick="switchTab('discharge')" class="text-left p-4 rounded-xl bg-slate-50 hover:bg-rose-50 border border-slate-200 transition">
+            <p class="text-xs font-bold text-rose-700">Module 6</p>
+            <p class="font-semibold text-slate-900">Interactive Discharge Flowchart</p>
+          </button>
+          <button onclick="switchTab('quiz')" class="text-left p-4 rounded-xl bg-slate-50 hover:bg-teal-50 border border-slate-200 transition">
+            <p class="text-xs font-bold text-tealbrand">Module 7</p>
+            <p class="font-semibold text-slate-900">Flashcards &amp; Case Quiz</p>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- MODULE 2: INDEMNITY VS. GUARANTEE (DIAGRAMS & TOGGLE)        -->
+    <!-- ============================================================ -->
+    <section id="panel-compare" class="module-panel space-y-6">
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6">
+        <h2 class="text-xl sm:text-2xl font-bold text-navy mb-2">Interactive Shopkeeper Scenario (<em>Birkmyr v. Darnell</em>)</h2>
+        <p class="text-sm text-slate-600 mb-4">Click either statement below to see how one small change in wording changes the entire legal contract:</p>
+        <div class="flex flex-col sm:flex-row gap-3 mb-5">
+          <button id="btn-scenario-indemnity" onclick="setScenario('indemnity')" class="flex-1 p-4 rounded-xl border-2 border-indigo-600 bg-indigo-50 text-left transition">
+            <span class="text-xs font-bold uppercase text-indigo-700">Statement A</span>
+            <p class="font-semibold text-slate-900 mt-1">“Let P have the goods, I will see you paid.”</p>
+          </button>
+          <button id="btn-scenario-guarantee" onclick="setScenario('guarantee')" class="flex-1 p-4 rounded-xl border-2 border-slate-200 bg-white text-left transition hover:border-teal-500">
+            <span class="text-xs font-bold uppercase text-tealbrand">Statement B</span>
+            <p class="font-semibold text-slate-900 mt-1">“Let P have the goods, and if he does not pay, I will.”</p>
+          </button>
+        </div>
+        <div id="scenario-result" class="bg-indigo-50/70 border border-indigo-200 rounded-xl p-4">
+          <p class="text-sm font-bold text-indigo-900">Result: Contract of Indemnity (Sec. 124) — <em>Goulston Discount Co. v. Clark</em></p>
+          <p class="text-sm text-slate-700 mt-1">You took <strong>primary and direct responsibility</strong> to pay the shopkeeper regardless of whether P defaults. Only <strong>2 parties</strong> are involved in the promise.</p>
+        </div>
+      </div>
+
+      <!-- SVG Side-by-Side Relationship Diagrams -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <!-- Indemnity SVG -->
+        <div id="card-diag-indemnity" class="bg-white rounded-2xl shadow-sm border-2 border-indigo-500 p-6 transition">
+          <h3 class="text-lg font-bold text-slate-900 mb-1">Contract of Indemnity (Sec. 124)</h3>
+          <p class="text-xs text-slate-500 mb-4">2 Parties • 1 Contract • Primary Liability</p>
+          <svg viewBox="0 0 420 200" class="w-full h-auto bg-slate-50 rounded-xl border border-slate-200">
+            <defs>
+              <marker id="arrowInd" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+                <path d="M0,0 L0,6 L9,3 z" fill="#4f46e5" />
+              </marker>
+            </defs>
+            <!-- Indemnifier -->
+            <rect x="24" y="65" width="130" height="70" rx="12" fill="#e0e7ff" stroke="#4f46e5" stroke-width="2" />
+            <text x="89" y="96" text-anchor="middle" font-size="13" font-weight="700" fill="#1e1b4b">Indemnifier</text>
+            <text x="89" y="116" text-anchor="middle" font-size="11" fill="#4338ca">(Promisor)</text>
+            <!-- Indemnified -->
+            <rect x="266" y="65" width="130" height="70" rx="12" fill="#ffffff" stroke="#1e3a5f" stroke-width="2" />
+            <text x="331" y="96" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">Indemnity-holder</text>
+            <text x="331" y="116" text-anchor="middle" font-size="11" fill="#475569">(Promisee)</text>
+            <!-- Arrow -->
+            <line x1="158" y1="100" x2="256" y2="100" stroke="#4f46e5" stroke-width="2.5" marker-end="url(#arrowInd)" />
+            <rect x="165" y="70" width="90" height="22" rx="6" fill="#4f46e5" />
+            <text x="210" y="85" text-anchor="middle" font-size="10.5" font-weight="600" fill="#ffffff">1 Contract</text>
+            <text x="210" y="122" text-anchor="middle" font-size="10" fill="#475569">Saves from loss</text>
+          </svg>
+        </div>
+
+        <!-- Guarantee Triangular SVG -->
+        <div id="card-diag-guarantee" class="bg-white rounded-2xl shadow-sm border-2 border-slate-200 p-6 transition">
+          <h3 class="text-lg font-bold text-slate-900 mb-1">Contract of Guarantee (Sec. 126)</h3>
+          <p class="text-xs text-slate-500 mb-4">3 Parties • 3 Collateral Contracts • Secondary Liability</p>
+          <svg viewBox="0 0 420 200" class="w-full h-auto bg-slate-50 rounded-xl border border-slate-200">
+            <defs>
+              <marker id="arrowTeal" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto">
+                <path d="M0,0 L0,6 L8,3 z" fill="#0f766e" />
+              </marker>
+              <marker id="arrowNavy" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto">
+                <path d="M0,0 L0,6 L8,3 z" fill="#1e3a5f" />
+              </marker>
+              <marker id="arrowAmber" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto">
+                <path d="M0,0 L0,6 L8,3 z" fill="#b45309" />
+              </marker>
+            </defs>
+            <!-- Top: Creditor C -->
+            <rect x="145" y="14" width="130" height="44" rx="10" fill="#1e3a5f" />
+            <text x="210" y="34" text-anchor="middle" font-size="12" font-weight="700" fill="#ffffff">Creditor (C)</text>
+            <text x="210" y="49" text-anchor="middle" font-size="10" fill="#cbd5e1">Lender / Shop</text>
+
+            <!-- Bottom Left: Principal Debtor P -->
+            <rect x="24" y="138" width="135" height="46" rx="10" fill="#ffffff" stroke="#1e3a5f" stroke-width="2" />
+            <text x="91" y="159" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">Principal Debtor (P)</text>
+            <text x="91" y="174" text-anchor="middle" font-size="10" fill="#64748b">Primary Liability</text>
+
+            <!-- Bottom Right: Surety S -->
+            <rect x="261" y="138" width="135" height="46" rx="10" fill="#ccfbf1" stroke="#0f766e" stroke-width="2" />
+            <text x="328" y="159" text-anchor="middle" font-size="12" font-weight="700" fill="#134e4a">Surety (S)</text>
+            <text x="328" y="174" text-anchor="middle" font-size="10" fill="#0f766e">Secondary Liability</text>
+
+            <!-- Line C-P (Primary) -->
+            <line x1="160" y1="58" x2="105" y2="132" stroke="#1e3a5f" stroke-width="2" marker-end="url(#arrowNavy)" />
+            <text x="94" y="92" font-size="9.5" font-weight="700" fill="#1e3a5f">1. Primary</text>
+            <text x="94" y="104" font-size="9" fill="#475569">(C–P Debt)</text>
+
+            <!-- Line S-C (Secondary) -->
+            <line x1="315" y1="138" x2="262" y2="64" stroke="#0f766e" stroke-width="2" marker-end="url(#arrowTeal)" />
+            <text x="292" y="92" font-size="9.5" font-weight="700" fill="#0f766e">2. Secondary</text>
+            <text x="292" y="104" font-size="9" fill="#475569">(S–C Guarantee)</text>
+
+            <!-- Line P-S (Implied Indemnity) -->
+            <line x1="164" y1="161" x2="252" y2="161" stroke="#b45309" stroke-width="2" stroke-dasharray="5,3" marker-end="url(#arrowAmber)" />
+            <text x="210" y="154" text-anchor="middle" font-size="9" font-weight="700" fill="#b45309">3. Implied Indemnity</text>
+          </svg>
+        </div>
+      </div>
+
+      <!-- 6-Point Comparison Table -->
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+        <div class="px-6 py-4 bg-slate-50 border-b border-slate-200">
+          <h3 class="text-base font-bold text-navy">6-Point Exam Comparison Table</h3>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-sm text-left">
+            <thead class="bg-navy text-white text-xs uppercase">
+              <tr>
+                <th class="px-5 py-3">Basis</th>
+                <th class="px-5 py-3">Contract of Indemnity (Sec. 124)</th>
+                <th class="px-5 py-3">Contract of Guarantee (Sec. 126)</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200">
+              <tr class="hover:bg-slate-50"><td class="px-5 py-3 font-semibold">1. Parties</td><td class="px-5 py-3">Two: Indemnifier &amp; Indemnified</td><td class="px-5 py-3">Three: Creditor (C), Principal Debtor (P), Surety (S)</td></tr>
+              <tr class="hover:bg-slate-50"><td class="px-5 py-3 font-semibold">2. Liability</td><td class="px-5 py-3">Primary and independent</td><td class="px-5 py-3">Secondary and collateral (P is primary)</td></tr>
+              <tr class="hover:bg-slate-50"><td class="px-5 py-3 font-semibold">3. Contracts</td><td class="px-5 py-3">Only one contract</td><td class="px-5 py-3">Three contracts (C–P, S–C, implied S–P)</td></tr>
+              <tr class="hover:bg-slate-50"><td class="px-5 py-3 font-semibold">4. Request</td><td class="px-5 py-3">Not necessary to act at indemnified's request</td><td class="px-5 py-3">Must be given at the request of P</td></tr>
+              <tr class="hover:bg-slate-50"><td class="px-5 py-3 font-semibold">5. Trigger</td><td class="px-5 py-3">Uncertain future contingency (loss)</td><td class="px-5 py-3">Existing or future debt/duty</td></tr>
+              <tr class="hover:bg-slate-50"><td class="px-5 py-3 font-semibold">6. Right to Sue</td><td class="px-5 py-3">Cannot sue third party without assignment</td><td class="px-5 py-3">Subrogation: steps into C's shoes to sue P</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- MODULE 3: EXTENT OF LIABILITY (SEC. 128 CALCULATOR)          -->
+    <!-- ============================================================ -->
+    <section id="panel-liability" class="module-panel space-y-6">
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6">
+        <span class="inline-block px-2.5 py-0.5 rounded bg-indigo-50 text-indigo-700 text-xs font-bold mb-2">Section 128</span>
+        <h2 class="text-xl sm:text-2xl font-bold text-navy mb-2">Co-extensive Liability &amp; Insolvency Calculator</h2>
+        <p class="text-sm text-slate-600">
+          <strong>Co-extensive</strong> <span class="italic text-slate-500">(equal in scope and amount)</span> means the surety is liable for the exact same amount as the principal debtor (including interest &amp; charges). Use the sliders below to compare <strong>Case A (Part of Debt)</strong> vs. <strong>Case B (Entire Debt with a Limit)</strong> when the debtor becomes insolvent.
+        </p>
+
+        <!-- Sliders -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5 mt-6 bg-slate-50 p-5 rounded-xl border border-slate-200">
+          <div>
+            <div class="flex justify-between text-xs font-semibold mb-1">
+              <span>Total Debt (P owes C)</span>
+              <span id="lbl-total-debt" class="text-navy font-bold">₹8,000</span>
+            </div>
+            <input id="inp-total-debt" type="range" min="2000" max="20000" step="500" value="8000" class="w-full" />
+          </div>
+          <div>
+            <div class="flex justify-between text-xs font-semibold mb-1">
+              <span>Guaranteed Amount (S)</span>
+              <span id="lbl-guar-amt" class="text-tealbrand font-bold">₹5,000</span>
+            </div>
+            <input id="inp-guar-amt" type="range" min="1000" max="15000" step="500" value="5000" class="w-full" />
+          </div>
+          <div>
+            <div class="flex justify-between text-xs font-semibold mb-1">
+              <span>Insolvency Dividend (%)</span>
+              <span id="lbl-div-pct" class="text-amberbrand font-bold">25%</span>
+            </div>
+            <input id="inp-div-pct" type="range" min="0" max="100" step="5" value="25" class="w-full" />
+          </div>
+        </div>
+
+        <!-- Side-by-Side Comparison Bars -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mt-6">
+          <!-- Case A -->
+          <div class="border border-slate-200 rounded-xl p-5 space-y-4">
+            <div>
+              <span class="text-xs font-bold uppercase text-tealbrand">Case A: Guarantee for a PART of the debt</span>
+              <p class="text-xs text-slate-500 mt-0.5 italic">“I guarantee ₹<span class="sync-g">5,000</span> of P's debt.”</p>
+            </div>
+            <div class="space-y-3 text-sm">
+              <div>
+                <div class="flex justify-between mb-1"><span>C recovers from S</span><strong id="ca-c-from-s">₹5,000</strong></div>
+                <div class="h-3 bg-slate-100 rounded-full overflow-hidden"><div id="bar-ca-cs" class="h-full bg-teal-600 rounded-full transition-all" style="width: 62.5%;"></div></div>
+              </div>
+              <div>
+                <div class="flex justify-between mb-1"><span>C dividend from P's estate (on balance)</span><strong id="ca-c-from-p">₹750</strong></div>
+                <div class="h-3 bg-slate-100 rounded-full overflow-hidden"><div id="bar-ca-cp" class="h-full bg-navy rounded-full transition-all" style="width: 9.4%;"></div></div>
+              </div>
+              <div class="pt-2 border-t border-slate-100 flex justify-between font-bold text-navy">
+                <span>Total to Creditor (C)</span>
+                <span id="ca-c-total">₹5,750</span>
+              </div>
+              <div class="bg-teal-50 rounded-lg p-3 text-xs text-teal-900">
+                <strong>S recovers from P's estate:</strong> <span id="ca-s-rec" class="font-bold">₹1,250</span> (<span id="ca-s-note">25% of ₹5,000</span>)
+              </div>
+            </div>
+          </div>
+
+          <!-- Case B -->
+          <div class="border border-slate-200 rounded-xl p-5 space-y-4">
+            <div>
+              <span class="text-xs font-bold uppercase text-amberbrand">Case B: ENTIRE debt subject to a LIMIT</span>
+              <p class="text-xs text-slate-500 mt-0.5 italic">“I guarantee all loans up to a limit of ₹<span class="sync-g">5,000</span>.”</p>
+            </div>
+            <div class="space-y-3 text-sm">
+              <div>
+                <div class="flex justify-between mb-1"><span>C recovers from S</span><strong id="cb-c-from-s">₹5,000</strong></div>
+                <div class="h-3 bg-slate-100 rounded-full overflow-hidden"><div id="bar-cb-cs" class="h-full bg-amber-600 rounded-full transition-all" style="width: 62.5%;"></div></div>
+              </div>
+              <div>
+                <div class="flex justify-between mb-1"><span>C dividend from P's estate (on entire debt)</span><strong id="cb-c-from-p">₹2,000</strong></div>
+                <div class="h-3 bg-slate-100 rounded-full overflow-hidden"><div id="bar-cb-cp" class="h-full bg-navy rounded-full transition-all" style="width: 25%;"></div></div>
+              </div>
+              <div class="pt-2 border-t border-slate-100 flex justify-between font-bold text-navy">
+                <span>Total to Creditor (C)</span>
+                <span id="cb-c-total">₹7,000</span>
+              </div>
+              <div class="bg-amber-50 rounded-lg p-3 text-xs text-amber-900">
+                <strong>S recovers from P's estate:</strong> <span id="cb-s-rec" class="font-bold">₹0</span> until C is paid in full!
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- MODULE 4: KINDS OF GUARANTEE & REVOCATION (SEC. 129-131)     -->
+    <!-- ============================================================ -->
+    <section id="panel-kinds" class="module-panel space-y-6">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+        <button onclick="selectKind('specific')" id="kind-specific" class="kind-card text-left p-5 rounded-2xl border-2 border-navy bg-indigo-50/40 transition">
+          <p class="text-xs font-bold text-navy uppercase">By Scope</p>
+          <h3 class="text-base font-bold text-slate-900 mt-1">Specific Guarantee</h3>
+          <p class="text-xs text-slate-600 mt-2">Covers a <strong>single transaction or debt</strong>. Ends once repaid.</p>
+        </button>
+        <button onclick="selectKind('continuing')" id="kind-continuing" class="kind-card text-left p-5 rounded-2xl border-2 border-slate-200 bg-white hover:border-teal-500 transition">
+          <p class="text-xs font-bold text-tealbrand uppercase">Sec. 129</p>
+          <h3 class="text-base font-bold text-slate-900 mt-1">Continuing Guarantee</h3>
+          <p class="text-xs text-slate-600 mt-2">Covers a <strong>series of transactions</strong> over time.</p>
+        </button>
+        <button onclick="selectKind('fidelity')" id="kind-fidelity" class="kind-card text-left p-5 rounded-2xl border-2 border-slate-200 bg-white hover:border-amber-500 transition">
+          <p class="text-xs font-bold text-amberbrand uppercase">By Purpose</p>
+          <h3 class="text-base font-bold text-slate-900 mt-1">Fidelity Guarantee</h3>
+          <p class="text-xs text-slate-600 mt-2">Guarantees an employee's <strong>honesty &amp; conduct</strong>.</p>
+        </button>
+        <button onclick="selectKind('time')" id="kind-time" class="kind-card text-left p-5 rounded-2xl border-2 border-slate-200 bg-white hover:border-indigo-500 transition">
+          <p class="text-xs font-bold text-indigo-700 uppercase">By Time</p>
+          <h3 class="text-base font-bold text-slate-900 mt-1">Retrospective / Prospective</h3>
+          <p class="text-xs text-slate-600 mt-2">Past/existing debt vs. future debt/obligation.</p>
+        </button>
+      </div>
+
+      <!-- Dynamic Detail Box -->
+      <div id="kind-detail" class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6">
+        <h3 class="text-lg font-bold text-navy mb-2">Specific (Simple) Guarantee</h3>
+        <p class="text-sm text-slate-600 mb-3">A guarantee given for one single loan or purchase. Once the debt is paid, the guarantee ends automatically—and it <strong>cannot be revoked</strong> once liability has accrued.</p>
+        <p class="text-xs bg-slate-50 border-l-4 border-navy p-3 rounded-r-lg text-slate-700"><strong>Example (<em>Kay v. Groves</em>):</strong> “I guarantee payment for 5 sacks of flour delivered at one time, payable in one month.”</p>
+      </div>
+
+      <!-- Revocation Visual Timeline -->
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6">
+        <h3 class="text-lg font-bold text-navy mb-1">Revocation Timeline for a Continuing Guarantee</h3>
+        <p class="text-sm text-slate-600 mb-5">Notice (Sec. 130) or Death of Surety (Sec. 131) acts like a wall—stopping <strong>future</strong> liability while keeping <strong>past</strong> transactions intact.</p>
+        <div class="relative flex flex-col sm:flex-row items-stretch rounded-xl overflow-hidden border border-slate-200">
+          <div class="flex-1 bg-rose-50 p-5 border-b sm:border-b-0 sm:border-r-4 border-rose-600">
+            <span class="text-xs font-bold uppercase text-rose-700">Before Notice / Death</span>
+            <h4 class="font-bold text-slate-900 mt-1">Past Transactions</h4>
+            <p class="text-xs text-slate-600 mt-1">Surety (or deceased surety's estate) <strong>STAYS LIABLE</strong> for loans already taken (e.g., ₹3,000 lent before notice in <em>Oxford v. Davies</em>).</p>
+          </div>
+          <div class="flex items-center justify-center bg-rose-600 text-white px-4 py-2 text-xs font-extrabold uppercase tracking-wider">
+            Notice (Sec. 130) / Death (Sec. 131)
+          </div>
+          <div class="flex-1 bg-emerald-50 p-5">
+            <span class="text-xs font-bold uppercase text-emerald-700">After Notice / Death</span>
+            <h4 class="font-bold text-slate-900 mt-1">Future Transactions</h4>
+            <p class="text-xs text-slate-600 mt-1">Surety is <strong>DISCHARGED</strong> from all new loans/supplies given after the cutoff—even if the creditor had no notice of death (Sec. 131).</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- MODULE 5: RIGHTS OF SURETY & CO-SURETY CALCULATOR            -->
+    <!-- ============================================================ -->
+    <section id="panel-rights" class="module-panel space-y-6">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <!-- Against Creditor -->
+        <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 space-y-3">
+          <span class="inline-block px-2.5 py-0.5 rounded bg-indigo-50 text-indigo-700 text-xs font-bold">Against Creditor (C)</span>
+          <ul class="text-sm text-slate-700 space-y-2">
+            <li>• <strong>Before Payment:</strong> Ask C to sue P first (if S covers costs) or dismiss a dishonest employee.</li>
+            <li>• <strong>Set-off:</strong> Deduct any mutual debt C owes to P.</li>
+            <li>• <strong>Securities (Sec. 141):</strong> Claim every security C held at the time of guarantee, even if unknown to S.</li>
+            <li>• <strong>Subrogation (Sec. 140):</strong> Step into C's shoes upon full payment.</li>
+          </ul>
+        </div>
+        <!-- Against Principal Debtor -->
+        <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 space-y-3">
+          <span class="inline-block px-2.5 py-0.5 rounded bg-teal-50 text-tealbrand text-xs font-bold">Against Principal Debtor (P)</span>
+          <ul class="text-sm text-slate-700 space-y-2">
+            <li>• <strong>Exoneration:</strong> Once the debt is fixed and due, force P to pay C directly before S pays.</li>
+            <li>• <strong>Indemnity (Sec. 145):</strong> Implied promise by P to repay all sums <em>rightfully</em> paid by S (with interest &amp; reasonable costs—not hopeless lawsuits).</li>
+          </ul>
+        </div>
+        <!-- Against Co-sureties -->
+        <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 space-y-3">
+          <span class="inline-block px-2.5 py-0.5 rounded bg-amber-50 text-amberbrand text-xs font-bold">Against Co-Sureties</span>
+          <ul class="text-sm text-slate-700 space-y-2">
+            <li>• <strong>Equal Contribution (Sec. 146):</strong> Share the default equally absent a contrary agreement.</li>
+            <li>• <strong>Different Sums (Sec. 147):</strong> Contribute equally up to each bond's maximum limit.</li>
+            <li>• <strong>Release of One (Sec. 138):</strong> Does not free others, nor free the released surety from contributing to co-sureties.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Sec. 147 Co-Surety Apportionment Calculator -->
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-4">
+          <div>
+            <span class="inline-block px-2.5 py-0.5 rounded bg-amber-50 text-amberbrand text-xs font-bold mb-1">Section 147 Interactive Drill</span>
+            <h3 class="text-lg font-bold text-navy">Co-Surety Apportionment Calculator</h3>
+            <p class="text-xs text-slate-500">Bond Limits — S1: ₹10,000 | S2: ₹20,000 | S3: ₹40,000 (Total Capacity: ₹70,000)</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <label for="cosurety-custom" class="text-xs font-semibold text-slate-600">Default ₹:</label>
+            <input id="cosurety-custom" type="number" min="0" max="100000" step="1000" value="40000" class="w-28 px-3 py-1.5 rounded-lg border border-slate-300 text-sm font-bold text-navy" />
+          </div>
+        </div>
+
+        <!-- Preset Buttons -->
+        <div class="flex flex-wrap gap-2 mb-6">
+          <button onclick="calcCoSurety(30000)" class="preset-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 hover:bg-navy hover:text-white transition">₹30,000</button>
+          <button onclick="calcCoSurety(40000)" class="preset-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-navy text-white transition">₹40,000</button>
+          <button onclick="calcCoSurety(50000)" class="preset-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 hover:bg-navy hover:text-white transition">₹50,000</button>
+          <button onclick="calcCoSurety(60000)" class="preset-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 hover:bg-navy hover:text-white transition">₹60,000</button>
+          <button onclick="calcCoSurety(70000)" class="preset-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 hover:bg-navy hover:text-white transition">₹70,000</button>
+        </div>
+
+        <!-- Live Progress Bars -->
+        <div class="space-y-4">
+          <div>
+            <div class="flex justify-between text-sm mb-1">
+              <span class="font-semibold">S1 <span class="text-xs text-slate-500">(Cap ₹10,000)</span></span>
+              <span id="cs-s1-val" class="font-bold text-navy">₹10,000 (100% of cap)</span>
+            </div>
+            <div class="h-4 bg-slate-100 rounded-full overflow-hidden"><div id="cs-s1-bar" class="h-full bg-indigo-600 rounded-full transition-all duration-300" style="width: 100%;"></div></div>
+          </div>
+          <div>
+            <div class="flex justify-between text-sm mb-1">
+              <span class="font-semibold">S2 <span class="text-xs text-slate-500">(Cap ₹20,000)</span></span>
+              <span id="cs-s2-val" class="font-bold text-tealbrand">₹15,000 (75% of cap)</span>
+            </div>
+            <div class="h-4 bg-slate-100 rounded-full overflow-hidden"><div id="cs-s2-bar" class="h-full bg-teal-600 rounded-full transition-all duration-300" style="width: 75%;"></div></div>
+          </div>
+          <div>
+            <div class="flex justify-between text-sm mb-1">
+              <span class="font-semibold">S3 <span class="text-xs text-slate-500">(Cap ₹40,000)</span></span>
+              <span id="cs-s3-val" class="font-bold text-amberbrand">₹15,000 (37.5% of cap)</span>
+            </div>
+            <div class="h-4 bg-slate-100 rounded-full overflow-hidden"><div id="cs-s3-bar" class="h-full bg-amber-600 rounded-full transition-all duration-300" style="width: 37.5%;"></div></div>
+          </div>
+        </div>
+        <p id="cs-summary" class="mt-4 text-xs text-slate-600 bg-slate-50 p-3 rounded-lg border border-slate-200">
+          On a ₹40,000 default, S1 hits his maximum limit (₹10,000). The remaining ₹30,000 is split equally between S2 and S3 (₹15,000 each).
+        </p>
+      </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- MODULE 6: DISCHARGE OF SURETY (3-BRANCH FLOWCHART)           -->
+    <!-- ============================================================ -->
+    <section id="panel-discharge" class="module-panel space-y-6">
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6">
+        <div class="text-center mb-6">
+          <div class="inline-block bg-navy text-white px-6 py-2.5 rounded-xl font-bold text-base shadow">
+            Discharge of Surety (When Liability Ends)
+          </div>
+          <p class="text-xs text-slate-500 mt-2">Click any node below to view its legal section and a memorable one-line example.</p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          <!-- Branch 1: Revocation -->
+          <div class="bg-slate-50 rounded-2xl p-4 border border-slate-200 space-y-2.5">
+            <h3 class="text-xs font-extrabold uppercase tracking-wider text-indigo-700 text-center pb-2 border-b border-slate-200">1. By Revocation</h3>
+            <button onclick="showDischarge('notice')" class="node-btn w-full text-left p-3 rounded-xl bg-white border border-slate-200 hover:border-indigo-500 text-sm font-semibold transition">Notice by Surety <span class="text-xs text-slate-400">(Sec. 130)</span></button>
+            <button onclick="showDischarge('death')" class="node-btn w-full text-left p-3 rounded-xl bg-white border border-slate-200 hover:border-indigo-500 text-sm font-semibold transition">Death of Surety <span class="text-xs text-slate-400">(Sec. 131)</span></button>
+            <button onclick="showDischarge('novation')" class="node-btn w-full text-left p-3 rounded-xl bg-white border border-slate-200 hover:border-indigo-500 text-sm font-semibold transition">Novation <span class="text-xs text-slate-400">(Sec. 62)</span></button>
+          </div>
+
+          <!-- Branch 2: Conduct of Creditor -->
+          <div class="bg-slate-50 rounded-2xl p-4 border border-slate-200 space-y-2.5">
+            <h3 class="text-xs font-extrabold uppercase tracking-wider text-tealbrand text-center pb-2 border-b border-slate-200">2. By Conduct of Creditor</h3>
+            <button onclick="showDischarge('variance')" class="node-btn w-full text-left p-3 rounded-xl bg-white border border-slate-200 hover:border-teal-500 text-sm font-semibold transition">Variance in Terms <span class="text-xs text-slate-400">(Sec. 133)</span></button>
+            <button onclick="showDischarge('release')" class="node-btn w-full text-left p-3 rounded-xl bg-white border border-slate-200 hover:border-teal-500 text-sm font-semibold transition">Release of Debtor <span class="text-xs text-slate-400">(Sec. 134)</span></button>
+            <button onclick="showDischarge('compounding')" class="node-btn w-full text-left p-3 rounded-xl bg-white border border-slate-200 hover:border-teal-500 text-sm font-semibold transition">Compounding / Extra Time <span class="text-xs text-slate-400">(Sec. 135 + Exc.)</span></button>
+            <button onclick="showDischarge('impair')" class="node-btn w-full text-left p-3 rounded-xl bg-white border border-slate-200 hover:border-teal-500 text-sm font-semibold transition">Impairing Remedy <span class="text-xs text-slate-400">(Sec. 139)</span></button>
+            <button onclick="showDischarge('security')" class="node-btn w-full text-left p-3 rounded-xl bg-white border border-slate-200 hover:border-teal-500 text-sm font-semibold transition">Loss of Security <span class="text-xs text-slate-400">(Sec. 141)</span></button>
+          </div>
+
+          <!-- Branch 3: Invalidation -->
+          <div class="bg-slate-50 rounded-2xl p-4 border border-slate-200 space-y-2.5">
+            <h3 class="text-xs font-extrabold uppercase tracking-wider text-rose-700 text-center pb-2 border-b border-slate-200">3. By Invalidation</h3>
+            <button onclick="showDischarge('misrep')" class="node-btn w-full text-left p-3 rounded-xl bg-white border border-slate-200 hover:border-rose-500 text-sm font-semibold transition">Misrepresentation <span class="text-xs text-slate-400">(Sec. 142)</span></button>
+            <button onclick="showDischarge('conceal')" class="node-btn w-full text-left p-3 rounded-xl bg-white border border-slate-200 hover:border-rose-500 text-sm font-semibold transition">Concealment <span class="text-xs text-slate-400">(Sec. 143)</span></button>
+            <button onclick="showDischarge('cosurety')" class="node-btn w-full text-left p-3 rounded-xl bg-white border border-slate-200 hover:border-rose-500 text-sm font-semibold transition">Co-Surety Not Joining <span class="text-xs text-slate-400">(Sec. 144)</span></button>
+            <button onclick="showDischarge('consideration')" class="node-btn w-full text-left p-3 rounded-xl bg-white border border-slate-200 hover:border-rose-500 text-sm font-semibold transition">Failure of Consideration</button>
+          </div>
+        </div>
+
+        <!-- Detail Card -->
+        <div id="discharge-detail" class="mt-6 bg-indigo-50/60 border border-indigo-200 rounded-xl p-5">
+          <p class="text-xs font-bold uppercase text-indigo-700">Selected Mode • Section 133</p>
+          <h4 class="text-lg font-bold text-slate-900 mt-1">Variance in Terms of Contract</h4>
+          <p class="text-sm text-slate-700 mt-1">Any change made between Creditor (C) and Principal Debtor (P) <strong>without S's consent</strong> discharges S for subsequent transactions—even if the change is harmless or beneficial to S (<em>Blest v. Brown</em>).</p>
+          <p class="text-xs bg-white rounded-lg p-3 mt-3 border border-indigo-100 text-slate-700"><strong>Example:</strong> Changing a salesman's fixed salary to a commission basis without telling S frees S from later misconduct.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================ -->
+    <!-- MODULE 7: FLASHCARDS GLOSSARY & CASE QUIZ                    -->
+    <!-- ============================================================ -->
+    <section id="panel-quiz" class="module-panel space-y-8">
+      <!-- Flashcards Glossary -->
+      <div>
+        <h2 class="text-xl font-bold text-navy mb-1">Flip-Card Glossary (Click any card to flip)</h2>
+        <p class="text-sm text-slate-500 mb-4">Master the 9 key legal terms for exams.</p>
+        <div id="glossary-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+      </div>
+
+      <!-- Rapid-Fire Case Quiz -->
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-5">
+          <div>
+            <h2 class="text-xl font-bold text-navy">Rapid-Fire 5-Question Case Quiz</h2>
+            <p class="text-sm text-slate-500">Instant feedback with exact section numbers from N.D. Kapoor.</p>
+          </div>
+          <div class="bg-navy text-white px-4 py-2 rounded-xl text-sm font-bold">
+            Score: <span id="quiz-score">0</span> / 5
+          </div>
+        </div>
+        <div id="quiz-container" class="space-y-4"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="bg-white border-t border-slate-200 py-4 text-center text-xs text-slate-500">
+    Business Law • Unit III: Indemnity and Guarantee (Indian Contract Act, 1872, Sections 124–147) • Interactive Study Guide
+  </footer>
+
+  <script>
+    // Track visited modules for progress bar
+    const visited = new Set(['overview']);
+    const tabBtns = document.querySelectorAll('.tab-btn');
+    const panels = document.querySelectorAll('.module-panel');
+
+    function switchTab(tabId) {
+      tabBtns.forEach(b => b.classList.toggle('active', b.dataset.tab === tabId));
+      panels.forEach(p => p.classList.toggle('active', p.id === `panel-${tabId}`));
+      visited.add(tabId);
+      const count = visited.size;
+      document.getElementById('progress-label').textContent = `${count} / 7 Modules`;
+      document.getElementById('progress-bar').style.width = `${(count / 7) * 100}%`;
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+    tabBtns.forEach(btn => btn.addEventListener('click', () => switchTab(btn.dataset.tab)));
+
+    // Module 2: Shopkeeper Scenario Toggle
+    function setScenario(type) {
+      const btnInd = document.getElementById('btn-scenario-indemnity');
+      const btnGuar = document.getElementById('btn-scenario-guarantee');
+      const diagInd = document.getElementById('card-diag-indemnity');
+      const diagGuar = document.getElementById('card-diag-guarantee');
+      const res = document.getElementById('scenario-result');
+
+      if (type === 'indemnity') {
+        btnInd.className = 'flex-1 p-4 rounded-xl border-2 border-indigo-600 bg-indigo-50 text-left transition';
+        btnGuar.className = 'flex-1 p-4 rounded-xl border-2 border-slate-200 bg-white text-left transition hover:border-teal-500';
+        diagInd.className = 'bg-white rounded-2xl shadow-sm border-2 border-indigo-500 p-6 transition';
+        diagGuar.className = 'bg-white rounded-2xl shadow-sm border-2 border-slate-200 p-6 transition opacity-75';
+        res.className = 'bg-indigo-50/70 border border-indigo-200 rounded-xl p-4';
+        res.innerHTML = `<p class="text-sm font-bold text-indigo-900">Result: Contract of Indemnity (Sec. 124) — <em>Goulston Discount Co. v. Clark</em></p>
+          <p class="text-sm text-slate-700 mt-1">You took <strong>primary and direct responsibility</strong> to pay the shopkeeper regardless of whether P defaults. Only <strong>2 parties</strong> are involved in the promise.</p>`;
+      } else {
+        btnGuar.className = 'flex-1 p-4 rounded-xl border-2 border-teal-600 bg-teal-50 text-left transition';
+        btnInd.className = 'flex-1 p-4 rounded-xl border-2 border-slate-200 bg-white text-left transition hover:border-indigo-500';
+        diagGuar.className = 'bg-white rounded-2xl shadow-sm border-2 border-teal-600 p-6 transition';
+        diagInd.className = 'bg-white rounded-2xl shadow-sm border-2 border-slate-200 p-6 transition opacity-75';
+        res.className = 'bg-teal-50/70 border border-teal-200 rounded-xl p-4';
+        res.innerHTML = `<p class="text-sm font-bold text-teal-900">Result: Contract of Guarantee (Sec. 126) — <em>Birkmyr v. Darnell</em></p>
+          <p class="text-sm text-slate-700 mt-1">You took <strong>secondary liability</strong>—you pay <em>only if P defaults</em>. All <strong>3 parties (C, P, S)</strong> and <strong>3 collateral contracts</strong> are created.</p>`;
+      }
+    }
+
+    // Module 3: Sec. 128 Insolvency Calculator
+    const inpTotal = document.getElementById('inp-total-debt');
+    const inpGuar = document.getElementById('inp-guar-amt');
+    const inpDiv = document.getElementById('inp-div-pct');
+
+    function fmt(n) { return '₹' + Math.round(n).toLocaleString('en-IN'); }
+
+    function updateInsolvency() {
+      const D = Number(inpTotal.value);
+      const G = Math.min(Number(inpGuar.value), D);
+      inpGuar.value = G;
+      const pct = Number(inpDiv.value) / 100;
+
+      document.getElementById('lbl-total-debt').textContent = fmt(D);
+      document.getElementById('lbl-guar-amt').textContent = fmt(G);
+      document.getElementById('lbl-div-pct').textContent = `${inpDiv.value}%`;
+      document.querySelectorAll('.sync-g').forEach(el => el.textContent = G.toLocaleString('en-IN'));
+
+      // Case A: Part of debt
+      const caCP = (D - G) * pct;
+      const caSRec = G * pct;
+      document.getElementById('ca-c-from-s').textContent = fmt(G);
+      document.getElementById('ca-c-from-p').textContent = fmt(caCP);
+      document.getElementById('ca-c-total').textContent = fmt(G + caCP);
+      document.getElementById('ca-s-rec').textContent = fmt(caSRec);
+      document.getElementById('ca-s-note').textContent = `${inpDiv.value}% of ${fmt(G)}`;
+      document.getElementById('bar-ca-cs').style.width = `${(G / D) * 100}%`;
+      document.getElementById('bar-ca-cp').style.width = `${(caCP / D) * 100}%`;
+
+      // Case B: Entire debt with limit
+      const cbCP = D * pct;
+      const cbTotalRaw = G + cbCP;
+      const cbSRec = cbTotalRaw > D ? cbTotalRaw - D : 0;
+      document.getElementById('cb-c-from-s').textContent = fmt(G);
+      document.getElementById('cb-c-from-p').textContent = fmt(cbCP);
+      document.getElementById('cb-c-total').textContent = fmt(Math.min(cbTotalRaw, D));
+      document.getElementById('cb-s-rec').textContent = fmt(cbSRec);
+      document.getElementById('bar-cb-cs').style.width = `${(G / D) * 100}%`;
+      document.getElementById('bar-cb-cp').style.width = `${Math.min((cbCP / D) * 100, 100)}%`;
+    }
+    [inpTotal, inpGuar, inpDiv].forEach(el => el.addEventListener('input', updateInsolvency));
+    updateInsolvency();
+
+    // Module 4: Kinds of Guarantee Toggle
+    const kindsData = {
+      specific: {
+        title: 'Specific (Simple) Guarantee',
+        desc: 'A guarantee given for one single loan or purchase. Once the debt is paid, the guarantee ends automatically—and it <strong>cannot be revoked</strong> once liability has accrued.',
+        ex: 'Example (<em>Kay v. Groves</em>): “I guarantee payment for 5 sacks of flour delivered at one time, payable in one month.”'
+      },
+      continuing: {
+        title: 'Continuing Guarantee (Sec. 129)',
+        desc: 'Extends to a <strong>series of transactions</strong> over time (like a running overdraft or regular supplies). Can be revoked for <em>future transactions</em> by notice (Sec. 130) or death (Sec. 131).',
+        ex: 'Example: Guaranteeing a tea-dealer up to ₹10,000 for tea supplied from time to time to P.'
+      },
+      fidelity: {
+        title: 'Fidelity Guarantee',
+        desc: 'Given for the <strong>honesty and good conduct</strong> of an employee in an office. Treated like insurance—the employer <strong>must disclose</strong> any known past dishonesty.',
+        ex: 'Example (<em>London General Omnibus Co. v. Holloway</em>): Hiding a clerk’s past theft invalidates the guarantee.'
+      },
+      time: {
+        title: 'Retrospective vs. Prospective Guarantee',
+        desc: 'A <strong>retrospective guarantee</strong> covers an <em>existing (past)</em> debt/obligation (with fresh consideration like forbearance). A <strong>prospective guarantee</strong> covers a <em>future</em> debt or obligation.',
+        ex: 'Example: Guaranteeing an old unpaid loan in exchange for delaying legal action is retrospective.'
+      }
+    };
+
+    function selectKind(key) {
+      document.querySelectorAll('.kind-card').forEach(c => {
+        c.classList.remove('border-navy', 'bg-indigo-50/40');
+        c.classList.add('border-slate-200', 'bg-white');
+      });
+      const active = document.getElementById(`kind-${key}`);
+      active.classList.remove('border-slate-200', 'bg-white');
+      active.classList.add('border-navy', 'bg-indigo-50/40');
+      const d = kindsData[key];
+      document.getElementById('kind-detail').innerHTML = `
+        <h3 class="text-lg font-bold text-navy mb-2">${d.title}</h3>
+        <p class="text-sm text-slate-600 mb-3">${d.desc}</p>
+        <p class="text-xs bg-slate-50 border-l-4 border-navy p-3 rounded-r-lg text-slate-700"><strong>${d.ex}</strong></p>
+      `;
+    }
+
+    // Module 5: Co-Surety Apportionment Calculator (Sec. 147)
+    function calcCoSurety(defAmt) {
+      document.getElementById('cosurety-custom').value = defAmt;
+      const caps = [10000, 20000, 40000];
+      let rem = Math.max(0, Number(defAmt));
+      const paid = [0, 0, 0];
+
+      // Equal distribution algorithm respecting individual caps
+      while (rem > 0) {
+        const active = [0, 1, 2].filter(i => paid[i] < caps[i]);
+        if (active.length === 0) break;
+        const share = rem / active.length;
+        const minCapLeft = Math.min(...active.map(i => caps[i] - paid[i]));
+        const step = Math.min(share, minCapLeft);
+        active.forEach(i => { paid[i] += step; rem -= step; });
+        if (rem < 0.01) rem = 0;
+      }
+
+      document.getElementById('cs-s1-val').textContent = `${fmt(paid[0])} (${((paid[0] / caps[0]) * 100).toFixed(0)}% of cap)`;
+      document.getElementById('cs-s2-val').textContent = `${fmt(paid[1])} (${((paid[1] / caps[1]) * 100).toFixed(0)}% of cap)`;
+      document.getElementById('cs-s3-val').textContent = `${fmt(paid[2])} (${((paid[2] / caps[2]) * 100).toFixed(1)}% of cap)`;
+      document.getElementById('cs-s1-bar').style.width = `${(paid[0] / caps[0]) * 100}%`;
+      document.getElementById('cs-s2-bar').style.width = `${(paid[1] / caps[1]) * 100}%`;
+      document.getElementById('cs-s3-bar').style.width = `${(paid[2] / caps[2]) * 100}%`;
+
+      const shortfall = defAmt > 70000 ? ` Creditor bears the remaining shortfall of ${fmt(defAmt - 70000)}.` : '';
+      document.getElementById('cs-summary').textContent =
+        `Default: ${fmt(defAmt)} → S1 pays ${fmt(paid[0])}, S2 pays ${fmt(paid[1])}, S3 pays ${fmt(paid[2])}.${shortfall}`;
+
+      document.querySelectorAll('.preset-btn').forEach(b => {
+        const isMatch = b.textContent.replace(/[₹,]/g, '') === String(defAmt);
+        b.className = isMatch
+          ? 'preset-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-navy text-white transition'
+          : 'preset-btn px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 hover:bg-navy hover:text-white transition';
+      });
+    }
+    document.getElementById('cosurety-custom').addEventListener('input', e => calcCoSurety(Number(e.target.value) || 0));
+
+    // Module 6: Discharge Flowchart Details
+    const dischargeMap = {
+      notice: ['Section 130', 'Revocation by Notice', 'In a continuing guarantee, S can cancel future liability at any time by giving notice to C. Past transactions remain S’s responsibility.', 'S cancels a 12-month credit guarantee at month 3; S owes only for loans given in months 1–3.'],
+      death: ['Section 131', 'Death of Surety', 'Absent a contrary contract, S’s death automatically revokes a continuing guarantee for future transactions—even without notice to C.', 'Employee commits theft after surety C dies; C’s estate is not liable.'],
+      novation: ['Section 62', 'Novation', 'Substituting a brand-new contract of guarantee for the old one extinguishes the original contract and frees the old surety.', 'Bank accepts a new guarantor agreement replacing S’s old bond.'],
+      variance: ['Section 133', 'Variance in Terms of Contract', 'Any alteration between C and P without S’s consent discharges S for subsequent transactions—even if harmless or beneficial (<em>Blest v. Brown</em>).', 'Changing a salesman’s fixed salary to commission without telling S frees S from later misconduct.'],
+      release: ['Section 134', 'Release or Discharge of Principal Debtor', 'If C releases P by contract, or does an act/omission legally excusing P, S is discharged. (Insolvency of P does NOT discharge S.)', 'C fails to supply promised timber to builder P; S is automatically discharged.'],
+      compounding: ['Section 135 (Exc: 136–138)', 'Compounding / Giving Extra Time', 'If C settles with, gives extra time to, or promises not to sue P without S’s consent, S is discharged. <strong>Exceptions (NOT discharged):</strong> Agreement with a 3rd party (Sec. 136), mere forbearance (Sec. 137), release of one co-surety (Sec. 138).', 'Extending a hire-purchase instalment date for P without S’s consent discharges S.'],
+      impair: ['Section 139', 'Impairing Surety’s Eventual Remedy', 'If C acts inconsistently with S’s rights or omits a promised duty that ruins S’s chance to recover from P, S is discharged.', 'C fails to check an apprentice’s cash book monthly as promised, enabling embezzlement.'],
+      security: ['Section 141', 'Loss of Security', 'If C loses or returns any security held at the time of the guarantee without S’s permission, S is discharged to the extent of that security’s value.', 'C cancels a pledge of P’s furniture; S is discharged up to the furniture’s value.'],
+      misrep: ['Section 142', 'Guarantee Obtained by Misrepresentation', 'Any guarantee obtained via false statements made by C (or with C’s knowledge) about a material part of the deal is invalid.', 'C falsely tells S that P’s business has zero overdue loans.'],
+      conceal: ['Section 143', 'Guarantee Obtained by Concealment', 'Any guarantee obtained by C deliberately keeping silence about material circumstances is invalid.', 'Hiding a clerk’s previous embezzlement when taking a fidelity guarantee.'],
+      cosurety: ['Section 144', 'Failure of Co-Surety to Join', 'If S signs on the condition that C will not act until another person signs as co-surety, the guarantee is invalid if that person fails to join.', '<em>Nat. Prov. Bank v. Brackenbury:</em> S2 signed intending S4 to sign too; S4 never signed, so S2 is not liable.'],
+      consideration: ['General Rule / Sec. 127', 'Failure of Consideration', 'If the underlying consideration between C and P fails completely, the surety is discharged.', 'C promises to deliver goods to P in exchange for S’s guarantee, but never delivers them.']
+    };
+
+    function showDischarge(key) {
+      const [sec, title, desc, ex] = dischargeMap[key];
+      document.getElementById('discharge-detail').innerHTML = `
+        <p class="text-xs font-bold uppercase text-indigo-700">Selected Mode • ${sec}</p>
+        <h4 class="text-lg font-bold text-slate-900 mt-1">${title}</h4>
+        <p class="text-sm text-slate-700 mt-1">${desc}</p>
+        <p class="text-xs bg-white rounded-lg p-3 mt-3 border border-indigo-100 text-slate-700"><strong>Example:</strong> ${ex}</p>
+      `;
+    }
+
+    // Module 7: Flip-Card Glossary
+    const glossaryItems = [
+      ['Contingent Contract', 'A contract depending on an uncertain future event (e.g., indemnity triggers only if loss occurs).'],
+      ['Prudent Man', 'A sensible, careful person using ordinary caution in handling his own personal money.'],
+      ['Uberrimae Fidei', 'Latin for “utmost good faith” — requires full disclosure (fidelity guarantees & insurance).'],
+      ['Co-extensive (Sec. 128)', 'Equal in scope and amount; S’s liability matches P’s unless capped lower by contract.'],
+      ['Subrogation (Sec. 140)', 'Stepping into the creditor’s shoes upon full payment to recover directly from the debtor.'],
+      ['Set-off', 'A debtor’s legal right to deduct a mutual debt owed by the creditor from the claim.'],
+      ['Novation (Sec. 62)', 'Replacing an existing valid contract with a new one, cancelling the old guarantee.'],
+      ['Compounding (Sec. 135)', 'Creditor making a settlement, granting extra time, or agreeing not to sue P.'],
+      ['Mere Forbearance (Sec. 137)', 'Simple delay in suing P without a binding promise; does NOT discharge the surety.']
+    ];
+    const gGrid = document.getElementById('glossary-grid');
+    glossaryItems.forEach(([term, def]) => {
+      const card = document.createElement('div');
+      card.className = 'flip-card';
+      card.innerHTML = `
+        <div class="flip-inner">
+          <div class="flip-front bg-white border border-slate-200 shadow-sm hover:border-navy">
+            <span class="text-xs uppercase tracking-wider text-tealbrand font-bold mb-1">Tap to Flip</span>
+            <h3 class="text-base font-bold text-navy">${term}</h3>
+          </div>
+          <div class="flip-back bg-navy text-white shadow-sm">
+            <p class="text-xs sm:text-sm leading-relaxed">${def}</p>
+          </div>
+        </div>
+      `;
+      card.addEventListener('click', () => card.classList.toggle('flipped'));
+      gGrid.appendChild(card);
+    });
+
+    // Module 7: 5-Question Rapid-Fire Case Quiz
+    const quizData = [
+      {
+        q: '1. A guarantees B’s bank job at ₹1,600/month. Without telling A, B agrees to ₹1,500/month and later steals money. What is A’s liability?',
+        opts: ['Liable for all thefts', 'Discharged for thefts after salary cut (Sec. 133)', 'Not liable at all'],
+        ans: 1,
+        exp: 'Reducing salary without A’s consent is a material variance (Sec. 133), discharging A for subsequent misconduct.'
+      },
+      {
+        q: '2. B owes C a debt guaranteed by A. C waits a full year after the due date without suing B. Is A discharged?',
+        opts: ['Yes, discharged by delay', 'No, NOT discharged (Sec. 137)', 'Yes, contract becomes void'],
+        ans: 1,
+        exp: 'Mere forbearance (delay) to sue the principal debtor does not discharge the surety (Sec. 137).'
+      },
+      {
+        q: '3. C lends ₹2,000 backed by A’s guarantee and a pledge of B’s furniture. C cancels the pledge. What can C claim from A?',
+        opts: ['Full ₹2,000', '₹2,000 minus furniture’s value (Sec. 141)', 'Nothing'],
+        ans: 1,
+        exp: 'Under Sec. 141, cancelling/losing a security discharges the surety to the extent of that security’s value.'
+      },
+      {
+        q: '4. A signs a guarantee on the condition that C won’t act until B signs as co-surety. B never signs. Is A liable?',
+        opts: ['No, guarantee is invalid (Sec. 144)', 'Yes, A pays half', 'Yes, A pays full amount'],
+        ans: 0,
+        exp: 'Under Sec. 144 (National Provincial Bank v. Brackenbury), the guarantee is invalid if the co-surety does not join.'
+      },
+      {
+        q: '5. A lends ₹5,000 to B, a minor, on C’s guarantee. B refuses to pay citing minority. Can A recover from C?',
+        opts: ['No, minor’s contract is void', 'Yes, C is liable as principal debtor', 'Only 50%'],
+        ans: 1,
+        exp: 'In Kashiba v. Shripat (1895), a guarantee for a minor’s debt is valid and the surety is personally liable as principal debtor.'
+      }
+    ];
+
+    let score = 0;
+    const answered = new Set();
+    const qContainer = document.getElementById('quiz-container');
+    quizData.forEach((item, idx) => {
+      const box = document.createElement('div');
+      box.className = 'p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-3';
+      box.innerHTML = `<p class="font-semibold text-sm text-slate-900">${item.q}</p>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+          ${item.opts.map((o, oi) => `<button data-q="${idx}" data-o="${oi}" class="q-opt text-left px-3 py-2 rounded-lg border border-slate-300 bg-white text-xs font-medium hover:border-navy transition">${o}</button>`).join('')}
+        </div>
+        <p id="q-exp-${idx}" class="hidden text-xs p-2.5 rounded-lg"></p>`;
+      qContainer.appendChild(box);
+    });
+
+    qContainer.addEventListener('click', e => {
+      const btn = e.target.closest('.q-opt');
+      if (!btn) return;
+      const qi = Number(btn.dataset.q);
+      if (answered.has(qi)) return;
+      answered.add(qi);
+      const oi = Number(btn.dataset.o);
+      const correct = oi === quizData[qi].ans;
+      const exp = document.getElementById(`q-exp-${qi}`);
+      exp.classList.remove('hidden');
+
+      if (correct) {
+        score++;
+        document.getElementById('quiz-score').textContent = score;
+        btn.className = 'q-opt text-left px-3 py-2 rounded-lg border-2 border-emerald-600 bg-emerald-50 text-emerald-900 text-xs font-bold';
+        exp.className = 'text-xs p-2.5 rounded-lg bg-emerald-50 text-emerald-800 border border-emerald-200';
+        exp.textContent = 'Correct! ' + quizData[qi].exp;
+      } else {
+        btn.className = 'q-opt text-left px-3 py-2 rounded-lg border-2 border-rose-500 bg-rose-50 text-rose-900 text-xs font-bold';
+        exp.className = 'text-xs p-2.5 rounded-lg bg-rose-50 text-rose-800 border border-rose-200';
+        exp.textContent = 'Not quite. ' + quizData[qi].exp;
+      }
+    });
+  </script>
+</body>
+</html>
